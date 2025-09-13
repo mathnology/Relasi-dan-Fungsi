@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pembelajaran Relasi dan Fungsi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .solution-box {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+        }
+        .theory-box {
+            background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+        }
+        .example-box {
+            background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+        }
+        .quiz-box {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Relasi dan Fungsi</h1>
+            <p class="text-lg text-gray-600">Transformasi Geometri</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="showSection('theory')" class="px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-black transition-colors font-semibold">
+                📖 Materi Teori
+            </button>
+            <button onclick="showSection('problems')" class="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-800 transition-colors font-semibold">
+                📝 Soal & Jawaban
+            </button>
+            <button onclick="showSection('quiz')" class="px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-900 transition-colors font-semibold">
+                🎯 Soal Pilihan Ganda
+            </button>
+            <button onclick="showSection('calculator')" class="px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-700 transition-colors font-semibold">
+                🧮 Kalkulator Relasi
+            </button>
+        </div>
+
+        <!-- Theory Section -->
+        <div id="theory-section" class="hidden">
+            <div class="theory-box rounded-xl p-8 text-white mb-8 fade-in">
+                <h2 class="text-3xl font-bold mb-6">📚 Materi Teori Lengkap</h2>
+                
+                <!-- Bab 1: Konsep Dasar Relasi -->
+                <div class="bg-white/20 rounded-lg p-6 mb-6">
+                    <h3 class="text-2xl font-bold mb-4">🔗 BAB 1: KONSEP DASAR RELASI</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">📖 Definisi Relasi</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Relasi R dari himpunan A ke B</strong> adalah subset dari hasil kali Cartesian A × B.</p>
+                                    <p>Notasi: R ⊆ A × B</p>
+                                    <p>Jika (a,b) ∈ R, maka kita tulis aRb (a berelasi dengan b)</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">🎯 Contoh Relasi</h4>
+                                <div class="text-sm space-y-2">
+                                    <p>A = {1,2,3}, B = {4,5,6}</p>
+                                    <p>R = "kurang dari" = {(1,4), (1,5), (1,6), (2,4), (2,5), (2,6), (3,4), (3,5), (3,6)}</p>
+                                    <p>S = "sama dengan" = ∅ (kosong)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">📊 Domain dan Range</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Domain (Dom(R)):</strong> Himpunan semua elemen pertama dalam pasangan terurut relasi R</p>
+                                    <p>Dom(R) = {a ∈ A | ∃b ∈ B, (a,b) ∈ R}</p>
+                                    <p><strong>Range (Ran(R)):</strong> Himpunan semua elemen kedua dalam pasangan terurut relasi R</p>
+                                    <p>Ran(R) = {b ∈ B | ∃a ∈ A, (a,b) ∈ R}</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">🔄 Relasi Invers</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>R⁻¹</strong> adalah relasi invers dari R</p>
+                                    <p>R⁻¹ = {(b,a) | (a,b) ∈ R}</p>
+                                    <p>Dom(R⁻¹) = Ran(R)</p>
+                                    <p>Ran(R⁻¹) = Dom(R)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bab 2: Sifat-sifat Relasi -->
+                <div class="bg-white/20 rounded-lg p-6 mb-6">
+                    <h3 class="text-2xl font-bold mb-4">🔄 BAB 2: SIFAT-SIFAT RELASI</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white/10 rounded p-4">
+                            <h4 class="text-lg font-bold mb-3">🪞 Refleksif</h4>
+                            <div class="text-sm space-y-2">
+                                <p><strong>Definisi:</strong> Relasi R pada himpunan A disebut refleksif jika:</p>
+                                <p>∀a ∈ A, (a,a) ∈ R</p>
+                                <p><strong>Artinya:</strong> Setiap elemen berelasi dengan dirinya sendiri</p>
+                                <p><strong>Contoh:</strong></p>
+                                <p>• "=" pada bilangan real</p>
+                                <p>• "≤" pada bilangan real</p>
+                                <p>• "⊆" pada himpunan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/10 rounded p-4">
+                            <h4 class="text-lg font-bold mb-3">↔️ Simetris</h4>
+                            <div class="text-sm space-y-2">
+                                <p><strong>Definisi:</strong> Relasi R pada himpunan A disebut simetris jika:</p>
+                                <p>∀a,b ∈ A, jika (a,b) ∈ R maka (b,a) ∈ R</p>
+                                <p><strong>Artinya:</strong> Jika a berelasi dengan b, maka b juga berelasi dengan a</p>
+                                <p><strong>Contoh:</strong></p>
+                                <p>• "=" pada bilangan real</p>
+                                <p>• "≠" pada bilangan real</p>
+                                <p>• "//" (sejajar) pada garis</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/10 rounded p-4">
+                            <h4 class="text-lg font-bold mb-3">🔗 Transitif</h4>
+                            <div class="text-sm space-y-2">
+                                <p><strong>Definisi:</strong> Relasi R pada himpunan A disebut transitif jika:</p>
+                                <p>∀a,b,c ∈ A, jika (a,b) ∈ R dan (b,c) ∈ R maka (a,c) ∈ R</p>
+                                <p><strong>Artinya:</strong> Jika a berelasi dengan b dan b berelasi dengan c, maka a berelasi dengan c</p>
+                                <p><strong>Contoh:</strong></p>
+                                <p>• "<" pada bilangan real</p>
+                                <p>• "≤" pada bilangan real</p>
+                                <p>• "⊆" pada himpunan</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 bg-white/10 rounded p-4">
+                        <h4 class="text-lg font-bold mb-3">⚖️ Relasi Ekuivalen</h4>
+                        <div class="text-sm space-y-2">
+                            <p><strong>Definisi:</strong> Relasi R pada himpunan A disebut relasi ekuivalen jika R memenuhi ketiga sifat:</p>
+                            <div class="grid md:grid-cols-3 gap-4 mt-3">
+                                <div>✅ <strong>Refleksif</strong></div>
+                                <div>✅ <strong>Simetris</strong></div>
+                                <div>✅ <strong>Transitif</strong></div>
+                            </div>
+                            <p class="mt-3"><strong>Contoh Relasi Ekuivalen:</strong></p>
+                            <ul class="list-disc list-inside ml-4 space-y-1">
+                                <li>"=" (sama dengan) pada bilangan real</li>
+                                <li>"≡" (kongruen modulo n) pada bilangan bulat</li>
+                                <li>"~" (kesebangunan) pada segitiga</li>
+                                <li>"//" (kesejajaran) pada garis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bab 3: Fungsi -->
+                <div class="bg-white/20 rounded-lg p-6 mb-6">
+                    <h3 class="text-2xl font-bold mb-4">📊 BAB 3: FUNGSI</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">📖 Definisi Fungsi</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Fungsi f dari A ke B</strong> adalah relasi khusus dari A ke B dimana:</p>
+                                    <p>∀a ∈ A, ∃! b ∈ B sehingga (a,b) ∈ f</p>
+                                    <p><strong>Artinya:</strong> Setiap elemen di A dipasangkan dengan tepat satu elemen di B</p>
+                                    <p>Notasi: f: A → B atau f(a) = b</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">🎯 Syarat Fungsi</h4>
+                                <div class="text-sm space-y-2">
+                                    <p>1. <strong>Terdefinisi:</strong> Setiap elemen domain memiliki pasangan</p>
+                                    <p>2. <strong>Tunggal:</strong> Setiap elemen domain dipasangkan dengan tepat satu elemen kodomain</p>
+                                    <p><strong>Bukan Fungsi jika:</strong></p>
+                                    <ul class="list-disc list-inside ml-4">
+                                        <li>Ada elemen domain tanpa pasangan</li>
+                                        <li>Ada elemen domain dengan lebih dari satu pasangan</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">📈 Jenis-jenis Fungsi</h4>
+                                <div class="text-sm space-y-3">
+                                    <div>
+                                        <p><strong>Fungsi Injektif (Satu-satu):</strong></p>
+                                        <p>∀a₁,a₂ ∈ A, jika f(a₁) = f(a₂) maka a₁ = a₂</p>
+                                        <p>Setiap elemen kodomain dipasangkan dengan paling banyak satu elemen domain</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <p><strong>Fungsi Surjektif (Onto):</strong></p>
+                                        <p>∀b ∈ B, ∃a ∈ A sehingga f(a) = b</p>
+                                        <p>Setiap elemen kodomain dipasangkan dengan minimal satu elemen domain</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <p><strong>Fungsi Bijektif:</strong></p>
+                                        <p>Fungsi yang sekaligus injektif dan surjektif</p>
+                                        <p>Memiliki fungsi invers</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bab 4: Operasi pada Relasi -->
+                <div class="bg-white/20 rounded-lg p-6 mb-6">
+                    <h3 class="text-2xl font-bold mb-4">🔧 BAB 4: OPERASI PADA RELASI</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">🔗 Komposisi Relasi</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Definisi:</strong> Jika R: A → B dan S: B → C, maka komposisi S ∘ R: A → C didefinisikan sebagai:</p>
+                                    <p>(S ∘ R) = {(a,c) | ∃b ∈ B, (a,b) ∈ R dan (b,c) ∈ S}</p>
+                                    <p><strong>Sifat Komposisi:</strong></p>
+                                    <ul class="list-disc list-inside ml-4">
+                                        <li>Asosiatif: (T ∘ S) ∘ R = T ∘ (S ∘ R)</li>
+                                        <li>Tidak komutatif: S ∘ R ≠ R ∘ S (umumnya)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">🔄 Penutupan Relasi</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Penutupan Refleksif r(R):</strong> Relasi terkecil yang mengandung R dan bersifat refleksif</p>
+                                    <p><strong>Penutupan Simetris s(R):</strong> Relasi terkecil yang mengandung R dan bersifat simetris</p>
+                                    <p><strong>Penutupan Transitif t(R):</strong> Relasi terkecil yang mengandung R dan bersifat transitif</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-lg font-bold mb-2">🧮 Rumus dan Teorema Penting</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Kongruen Modulo n:</strong></p>
+                                    <p>a ≡ b (mod n) ⟺ n | (a-b)</p>
+                                    <p>Sifat: Refleksif, Simetris, Transitif</p>
+                                    
+                                    <p class="mt-3"><strong>Kardinalitas:</strong></p>
+                                    <p>|A × B| = |A| × |B|</p>
+                                    <p>Jumlah relasi dari A ke B = 2^(|A|×|B|)</p>
+                                    
+                                    <p class="mt-3"><strong>Fungsi Invers:</strong></p>
+                                    <p>f⁻¹ ada ⟺ f bijektif</p>
+                                    <p>(f⁻¹)⁻¹ = f</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bab 5: Aplikasi dan Contoh -->
+                <div class="bg-white/20 rounded-lg p-6">
+                    <h3 class="text-2xl font-bold mb-4">🎯 BAB 5: APLIKASI DAN CONTOH</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white/10 rounded p-4">
+                            <h4 class="text-lg font-bold mb-2">🔢 Dalam Matematika</h4>
+                            <div class="text-sm space-y-2">
+                                <p>• Relasi urutan (<, ≤, >, ≥)</p>
+                                <p>• Relasi kesamaan (=, ≡)</p>
+                                <p>• Relasi pembagian (|)</p>
+                                <p>• Fungsi matematika (sin, cos, log)</p>
+                                <p>• Transformasi geometri</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/10 rounded p-4">
+                            <h4 class="text-lg font-bold mb-2">💻 Dalam Informatika</h4>
+                            <div class="text-sm space-y-2">
+                                <p>• Database (relasi antar tabel)</p>
+                                <p>• Graf (relasi adjacency)</p>
+                                <p>• Algoritma sorting</p>
+                                <p>• Struktur data tree</p>
+                                <p>• Sistem rekomendasi</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/10 rounded p-4">
+                            <h4 class="text-lg font-bold mb-2">🌍 Dalam Kehidupan</h4>
+                            <div class="text-sm space-y-2">
+                                <p>• Hubungan keluarga</p>
+                                <p>• Jaringan sosial</p>
+                                <p>• Sistem transportasi</p>
+                                <p>• Organisasi perusahaan</p>
+                                <p>• Klasifikasi ilmiah</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problems Section -->
+        <div id="problems-section" class="hidden">
+            <div class="space-y-8">
+                <!-- Problem 1 -->
+                <div class="solution-box rounded-xl p-8 text-white fade-in">
+                    <h3 class="text-2xl font-bold mb-6">📝 Soal 1: Relasi dan Domain-Range</h3>
+                    <div class="bg-white/20 rounded-lg p-6 mb-6">
+                        <p class="mb-4"><strong> Misalkan R relasi dari P = {1,2,3,4} ke Q = {1,3,5} yang ditetapkan oleh P(x, y) = x < y. Tentukan:
+</p>
+                        <p class="mb-4"><strong>a) R</p>
+                        <p class="mb-4"><strong>b) Domain dan Range dari R </p>
+                        <p class="mb-4"><strong>c) R⁻¹</p>
+                        <p class="mb-4"><strong>d) Domain dan range dari R⁻¹</p>
+
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold mb-3">💡 Penyelesaian:</h4>
+                                <div class="space-y-3 text-sm">
+                                    <p><strong>a) R =</strong> {(x,y) | x ∈ P, y ∈ Q, x < y}</p>
+                                    <p>Cek setiap pasangan:</p>
+                                    <ul class="list-disc list-inside ml-4 space-y-1">
+                                        <li>1 < 1? ❌, 1 < 3? ✅, 1 < 5? ✅</li>
+                                        <li>2 < 1? ❌, 2 < 3? ✅, 2 < 5? ✅</li>
+                                        <li>3 < 1? ❌, 3 < 3? ❌, 3 < 5? ✅</li>
+                                        <li>4 < 1? ❌, 4 < 3? ❌, 4 < 5? ✅</li>
+                                    </ul>
+                                    <p><strong>R = {(1,3), (1,5), (2,3), (2,5), (3,5), (4,5)}</strong></p>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="space-y-3 text-sm">
+                                    <p><strong>b) Domain R =</strong> {1, 2, 3, 4}</p>
+                                    <p><strong>Range R =</strong> {3, 5}</p>
+                                    <p><strong>c) R⁻¹ =</strong> {(3,1), (5,1), (3,2), (5,2), (5,3), (5,4)}</p>
+                                    <p><strong>d) Domain R⁻¹ =</strong> {3, 5}</p>
+                                    <p><strong>Range R⁻¹ =</strong> {1, 2, 3, 4}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="solution-box rounded-xl p-8 text-white fade-in">
+                    <h3 class="text-2xl font-bold mb-6">📝 Soal 2: Sifat-sifat Relasi</h3>
+                    <div class="bg-white/20 rounded-lg p-6 mb-6">
+                        <p class="mb-4"><strong> Misalkan A = {1,2,3}. Perhatikan relasi-relasi pada A berikut ini.</p>
+                        <p class="mb-4"><strong> R₁ = {(1,1), (2,1), (2,2), (3,2), (2,3), (3,3)}</p>
+                        <p class="mb-4"><strong> R₂ = {(1,1)}</p>
+                        <p class="mb-4"><strong> R₃ = {(1,2)}</p>
+                        <p class="mb-4"><strong> Selidiki apakah relasi R₁, R₂, dan R₃ termasuk relasi refleksi, simetri, atau transitif?</p>
+
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">R₁ = {(1,1), (2,1), (2,2), (3,2), (2,3), (3,3)}</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Refleksif:</strong> ✅ (ada (1,1), (2,2), (3,3))</p>
+                                    <p><strong>Simetris:</strong> ❌ ((2,1) ada tapi (1,2) tidak)</p>
+                                    <p><strong>Transitif:</strong> ❌ ((2,1) dan (1,1) tidak menghasilkan (2,1))</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">R₂ = {(1,1)}</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Refleksif:</strong> ❌ (tidak ada (2,2), (3,3))</p>
+                                    <p><strong>Simetris:</strong> ✅ (hanya (1,1) yang simetris)</p>
+                                    <p><strong>Transitif:</strong> ✅ (tidak ada pelanggaran)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">R₃ = {(1,2)}</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Refleksif:</strong> ❌ (tidak ada (1,1), (2,2), (3,3))</p>
+                                    <p><strong>Simetris:</strong> ❌ ((1,2) ada tapi (2,1) tidak)</p>
+                                    <p><strong>Transitif:</strong> ✅ (tidak ada pelanggaran)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="solution-box rounded-xl p-8 text-white fade-in">
+                    <h3 class="text-2xl font-bold mb-6">📝 Soal 3: Pembuktian Transitif</h3>
+                    <div class="bg-white/20 rounded-lg p-6">
+                        <p class="mb-4"><strong>Teorema:</strong> Jika R transitif, maka R⁻¹ juga transitif</p>
+                        <div class="space-y-4 text-sm">
+                            <p><strong>Bukti:</strong></p>
+                            <p>1. Misalkan R relasi transitif pada himpunan A</p>
+                            <p>2. Ambil sebarang (a,b), (b,c) ∈ R⁻¹</p>
+                            <p>3. Berdasarkan definisi invers: (b,a), (c,b) ∈ R</p>
+                            <p>4. Karena R transitif dan (c,b), (b,a) ∈ R, maka (c,a) ∈ R</p>
+                            <p>5. Berdasarkan definisi invers: (a,c) ∈ R⁻¹</p>
+                            <p>6. Jadi, jika (a,b), (b,c) ∈ R⁻¹ maka (a,c) ∈ R⁻¹</p>
+                            <p><strong>∴ R⁻¹ transitif ∎</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 4 -->
+                <div class="solution-box rounded-xl p-8 text-white fade-in">
+                    <h3 class="text-2xl font-bold mb-6">📝 Soal 4: Relasi Ekuivalen</h3>
+                    <div class="bg-white/20 rounded-lg p-6">
+                        <p class="mb-4"><strong>Catatan:</strong> Soal ini memiliki kesalahan. Relasi "≤" bukan relasi ekuivalen karena tidak simetris.</p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-bold mb-3">✅ Yang Benar Ekuivalen:</h4>
+                                <div class="space-y-3 text-sm">
+                                    <p><strong>b) Kongruen modulo n:</strong></p>
+                                    <ul class="list-disc list-inside ml-4">
+                                        <li>Refleksif: a ≡ a (mod n)</li>
+                                        <li>Simetris: a ≡ b ⟹ b ≡ a</li>
+                                        <li>Transitif: a ≡ b, b ≡ c ⟹ a ≡ c</li>
+                                    </ul>
+                                    
+                                    <p><strong>c) Kesejajaran garis:</strong></p>
+                                    <ul class="list-disc list-inside ml-4">
+                                        <li>Refleksif: setiap garis sejajar dengan dirinya</li>
+                                        <li>Simetris: l₁ // l₂ ⟹ l₂ // l₁</li>
+                                        <li>Transitif: l₁ // l₂, l₂ // l₃ ⟹ l₁ // l₃</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="space-y-3 text-sm">
+                                    <p><strong>d) Kekongruenan segitiga:</strong></p>
+                                    <ul class="list-disc list-inside ml-4">
+                                        <li>Refleksif: setiap segitiga kongruen dengan dirinya</li>
+                                        <li>Simetris: △ABC ≡ △DEF ⟹ △DEF ≡ △ABC</li>
+                                        <li>Transitif: △ABC ≡ △DEF, △DEF ≡ △GHI ⟹ △ABC ≡ △GHI</li>
+                                    </ul>
+                                    
+                                    <p><strong>e) Kekongruenan sudut:</strong></p>
+                                    <ul class="list-disc list-inside ml-4">
+                                        <li>Refleksif: setiap sudut kongruen dengan dirinya</li>
+                                        <li>Simetris: ∠A ≡ ∠B ⟹ ∠B ≡ ∠A</li>
+                                        <li>Transitif: ∠A ≡ ∠B, ∠B ≡ ∠C ⟹ ∠A ≡ ∠C</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 5 -->
+                <div class="solution-box rounded-xl p-8 text-white fade-in">
+                    <h3 class="text-2xl font-bold mb-6">📝 Soal 5: Identifikasi Fungsi</h3>
+                    <div class="bg-white/20 rounded-lg p-6">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">a) f(x,y) = {(x,y) | x² + y² = 1}</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Bukan fungsi</strong> ❌</p>
+                                    <p>Alasan: Satu nilai x dapat dipasangkan dengan dua nilai y</p>
+                                    <p>Contoh: x = 0 → y = ±1</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">b) f(x) = 1/(x² - 2)</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Bukan fungsi</strong> ❌</p>
+                                    <p>Alasan: Tidak terdefinisi untuk x = ±√2</p>
+                                    <p>Domain ≠ R</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">c) f(x) = 2x - 1</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Fungsi</strong> ✅</p>
+                                    <p>Alasan: Setiap x ∈ R dipasangkan dengan tepat satu y ∈ R</p>
+                                    <p>Terdefinisi untuk semua x ∈ R</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 6 -->
+                <div class="solution-box rounded-xl p-8 text-white fade-in">
+                    <h3 class="text-2xl font-bold mb-6">📝 Soal 6: Fungsi Bijektif pada Bilangan Bulat</h3>
+                    <div class="bg-white/20 rounded-lg p-6">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">a) f(x) = 2x - 1</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Bukan bijektif</strong> ❌</p>
+                                    <p>Injektif: ✅</p>
+                                    <p>Surjektif: ❌ (bilangan genap tidak tercapai)</p>
+                                    <p>Contoh: 2 tidak ada dalam range</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">b) f(x) = 1 - x</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Bijektif</strong> ✅</p>
+                                    <p>Injektif: ✅ (f(a) = f(b) ⟹ a = b)</p>
+                                    <p>Surjektif: ✅ (untuk setiap y, x = 1-y)</p>
+                                    <p>Invers: f⁻¹(x) = 1 - x</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">c) f(x) = x² + x</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Bukan bijektif</strong> ❌</p>
+                                    <p>Injektif: ❌ (f(0) = f(-1) = 0)</p>
+                                    <p>Surjektif: ❌ (tidak semua bilangan tercapai)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 7 -->
+                <div class="solution-box rounded-xl p-8 text-white fade-in">
+                    <h3 class="text-2xl font-bold mb-6">📝 Soal 7: Fungsi Bijektif pada Bilangan Real</h3>
+                    <div class="bg-white/20 rounded-lg p-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">a) f(x) = ax - 1, a ∈ R</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Bijektif jika a ≠ 0</strong> ⚠️</p>
+                                    <p>Jika a ≠ 0:</p>
+                                    <ul class="list-disc list-inside ml-4">
+                                        <li>Injektif: ✅</li>
+                                        <li>Surjektif: ✅</li>
+                                        <li>Invers: f⁻¹(x) = (x+1)/a</li>
+                                    </ul>
+                                    <p>Jika a = 0: f(x) = -1 (konstan) → tidak bijektif</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded p-4">
+                                <h4 class="font-bold mb-2">b) f(x) = x + b, b ∈ R</h4>
+                                <div class="text-sm space-y-2">
+                                    <p><strong>Selalu bijektif</strong> ✅</p>
+                                    <p>Untuk semua b ∈ R:</p>
+                                    <ul class="list-disc list-inside ml-4">
+                                        <li>Injektif: ✅ (translasi)</li>
+                                        <li>Surjektif: ✅ (semua y tercapai)</li>
+                                        <li>Invers: f⁻¹(x) = x - b</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="hidden">
+            <div class="quiz-box rounded-xl p-8 text-white fade-in">
+                <h2 class="text-3xl font-bold mb-6">🎯 Soal Pilihan Ganda</h2>
+                
+                <div class="space-y-6" id="quiz-container">
+                    <!-- Quiz questions will be generated here -->
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button onclick="checkAnswers()" class="bg-white text-black font-bold py-3 px-8 rounded-lg hover:bg-gray-200 transition-colors">
+                        📊 Periksa Jawaban
+                    </button>
+                    <div id="quiz-result" class="mt-4 text-xl font-bold"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Section -->
+        <div id="calculator-section" class="hidden">
+            <div class="example-box rounded-xl p-8 text-white fade-in">
+                <h2 class="text-3xl font-bold mb-6">🧮 Kalkulator Relasi Interaktif</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white/20 rounded-lg p-6">
+                        <h3 class="text-xl font-bold mb-4">Input Himpunan</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block mb-2">Himpunan A (pisahkan dengan koma):</label>
+                                <input type="text" id="setA" placeholder="1,2,3,4" class="w-full p-3 rounded-lg text-gray-800">
+                            </div>
+                            <div>
+                                <label class="block mb-2">Himpunan B (pisahkan dengan koma):</label>
+                                <input type="text" id="setB" placeholder="1,3,5" class="w-full p-3 rounded-lg text-gray-800">
+                            </div>
+                            <div>
+                                <label class="block mb-2">Kondisi Relasi:</label>
+                                <select id="relationCondition" class="w-full p-3 rounded-lg text-gray-800">
+                                    <option value="less">x < y</option>
+                                    <option value="greater">x > y</option>
+                                    <option value="equal">x = y</option>
+                                    <option value="lessEqual">x ≤ y</option>
+                                    <option value="greaterEqual">x ≥ y</option>
+                                    <option value="divides">x | y (x membagi y)</option>
+                                </select>
+                            </div>
+                            <button onclick="calculateRelation()" class="w-full bg-gray-800 hover:bg-black text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                                🔍 Hitung Relasi
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/20 rounded-lg p-6">
+                        <h3 class="text-xl font-bold mb-4">Hasil Perhitungan</h3>
+                        <div id="relationResult" class="space-y-3 text-sm">
+                            <p>Masukkan himpunan A dan B, lalu pilih kondisi relasi untuk melihat hasil.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 bg-white/20 rounded-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">Analisis Sifat Relasi</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block mb-2">Input Relasi Manual (format: (a,b),(c,d)):</label>
+                            <input type="text" id="manualRelation" placeholder="(1,1),(2,2),(3,3)" class="w-full p-3 rounded-lg text-gray-800">
+                            <label class="block mb-2 mt-4">Himpunan untuk analisis:</label>
+                            <input type="text" id="analysisSet" placeholder="1,2,3" class="w-full p-3 rounded-lg text-gray-800">
+                            <button onclick="analyzeRelation()" class="w-full mt-4 bg-gray-600 hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                                🔍 Analisis Sifat
+                            </button>
+                        </div>
+                        <div id="analysisResult" class="bg-white/10 rounded-lg p-4">
+                            <p>Masukkan relasi untuk melihat analisis sifat-sifatnya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center py-8 mt-12">
+        <p class="text-gray-600 font-semibold">2025 Mathnology</p>
+    </div>
+
+    <script>
+        // Quiz data with detailed explanations
+        const quizData = [
+            {
+                question: "Diberikan A = {1,2,3,4} dan B = {2,3,5}. Relasi R di bawah ini yang merupakan relasi dari himpunan A ke himpunan B adalah ....",
+                options: [
+                    "{(2,3), (3,2), (5,2)}",
+                    "{(2,3), (3,1), (4,5)}",
+                    "{(2,3), (3,2), (2,5)}",
+                    "{(2,3), (2,2), (5,5)}"
+                ],
+                correct: 2,
+                explanation: `<strong>Konsep Dasar:</strong> Relasi dari himpunan A ke himpunan B adalah himpunan pasangan terurut (a,b) dimana a ∈ A dan b ∈ B.
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                <br>• <strong>Pilihan A:</strong> {(2,3), (3,2), (5,2)}
+                <br>  - (2,3): 2 ∈ A ✓, 3 ∈ B ✓
+                <br>  - (3,2): 3 ∈ A ✓, 2 ∈ B ✓  
+                <br>  - (5,2): 5 ∉ A ❌ → SALAH
+                
+                <br><br>• <strong>Pilihan B:</strong> {(2,3), (3,1), (4,5)}
+                <br>  - (2,3): 2 ∈ A ✓, 3 ∈ B ✓
+                <br>  - (3,1): 3 ∈ A ✓, 1 ∉ B ❌ → SALAH
+                
+                <br><br>• <strong>Pilihan C:</strong> {(2,3), (3,2), (2,5)} ← BENAR
+                <br>  - (2,3): 2 ∈ A ✓, 3 ∈ B ✓
+                <br>  - (3,2): 3 ∈ A ✓, 2 ∈ B ✓
+                <br>  - (2,5): 2 ∈ A ✓, 5 ∈ B ✓
+                
+                <br><br>• <strong>Pilihan D:</strong> {(2,3), (2,2), (5,5)}
+                <br>  - (5,5): 5 ∉ A ❌ → SALAH`
+            },
+            {
+                question: "Diberikan A = himpunan semua bilangan asli, R = {(x,y)|x ∈ A, dan 2x + y = 10}. Domain dan Range dari relasi R adalah ....",
+                options: [
+                    "Domain = {(1,8), (2,6), (3,4), (4,2)}, Range = {8,6,4,2}",
+                    "Domain = {1,2,3,4}, Range = {8,6,4,2}",
+                    "Domain = {(8,1), (6,2), (4,3), (2,4)}, Range = {1,2,3,4}",
+                    "Domain = {2,4,6,8}, Range = {1,2,3,4}"
+                ],
+                correct: 1,
+                explanation: `<strong>Langkah Penyelesaian:</strong>
+                
+                <br><br><strong>1. Mencari pasangan (x,y) yang memenuhi 2x + y = 10:</strong>
+                <br>Dari persamaan: y = 10 - 2x
+                <br>Karena x ∈ A (bilangan asli) dan y harus positif:
+                
+                <br><br>• x = 1 → y = 10 - 2(1) = 8 → (1,8) ✓
+                <br>• x = 2 → y = 10 - 2(2) = 6 → (2,6) ✓
+                <br>• x = 3 → y = 10 - 2(3) = 4 → (3,4) ✓
+                <br>• x = 4 → y = 10 - 2(4) = 2 → (4,2) ✓
+                <br>• x = 5 → y = 10 - 2(5) = 0 → tidak valid (0 bukan bilangan asli)
+                
+                <br><br><strong>2. Jadi R = {(1,8), (2,6), (3,4), (4,2)}</strong>
+                
+                <br><br><strong>3. Definisi Domain dan Range:</strong>
+                <br>• <strong>Domain:</strong> Himpunan semua elemen pertama = {1, 2, 3, 4}
+                <br>• <strong>Range:</strong> Himpunan semua elemen kedua = {8, 6, 4, 2}
+                
+                <br><br><strong>Kesalahan umum:</strong> Domain dan Range adalah himpunan elemen, bukan himpunan pasangan terurut.`
+            },
+            {
+                question: "Diberikan A = {2,4,6,8}. Relasi pada A yang merupakan relasi refleksi adalah ...",
+                options: [
+                    "{(2,2), (2,4), (2,6), (6,6), (8,8), (4,4)}",
+                    "{(2,2), (2,4), (2,6), (4,6), (6,8), (8,8)}",
+                    "{(2,4), (4,6), (6,8)}",
+                    "{(2,2), (4,4), (6,6), (8,8)}"
+                ],
+                correct: 3,
+                explanation: `<strong>Definisi Relasi Refleksif:</strong>
+                <br>Relasi R pada himpunan A disebut refleksif jika dan hanya jika:
+                <br>∀a ∈ A, (a,a) ∈ R
+                
+                <br><br><strong>Artinya:</strong> Setiap elemen harus berelasi dengan dirinya sendiri.
+                
+                <br><br><strong>Untuk A = {2,4,6,8}, syarat refleksif:</strong>
+                <br>Harus ada: (2,2), (4,4), (6,6), dan (8,8)
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                <br>• <strong>Pilihan A:</strong> Ada (2,2), (4,4), (6,6), (8,8) ✓ + elemen tambahan ✓
+                <br>• <strong>Pilihan B:</strong> Ada (2,2), (8,8) tapi tidak ada (4,4), (6,6) ❌
+                <br>• <strong>Pilihan C:</strong> Tidak ada satupun (a,a) ❌
+                <br>• <strong>Pilihan D:</strong> Tepat memiliki (2,2), (4,4), (6,6), (8,8) ✓
+                
+                <br><br><strong>Catatan:</strong> Pilihan A juga benar secara teknis, tetapi pilihan D adalah jawaban paling sederhana yang memenuhi syarat minimal refleksif.`
+            },
+            {
+                question: "Diberikan B = {1,2,3}. Relasi pada B yang merupakan relasi simetri adalah ....",
+                options: [
+                    "{(1,1), (2,2)}",
+                    "{(1,2), (2,3), (2,1)}",
+                    "{(1,1), (3,2)}",
+                    "{(2,2), (1,2), (1,3)}"
+                ],
+                correct: 0,
+                explanation: `<strong>Definisi Relasi Simetris:</strong>
+                <br>Relasi R pada himpunan A disebut simetris jika dan hanya jika:
+                <br>∀a,b ∈ A, jika (a,b) ∈ R maka (b,a) ∈ R
+                
+                <br><br><strong>Artinya:</strong> Jika ada pasangan (a,b), maka harus ada pasangan (b,a).
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                
+                <br><br>• <strong>Pilihan A:</strong> {(1,1), (2,2)}
+                <br>  - (1,1): simetris dengan dirinya sendiri ✓
+                <br>  - (2,2): simetris dengan dirinya sendiri ✓
+                <br>  → SIMETRIS ✓
+                
+                <br><br>• <strong>Pilihan B:</strong> {(1,2), (2,3), (2,1)}
+                <br>  - (1,2) ada, (2,1) ada ✓
+                <br>  - (2,3) ada, tapi (3,2) tidak ada ❌
+                <br>  → TIDAK SIMETRIS
+                
+                <br><br>• <strong>Pilihan C:</strong> {(1,1), (3,2)}
+                <br>  - (1,1): simetris ✓
+                <br>  - (3,2) ada, tapi (2,3) tidak ada ❌
+                <br>  → TIDAK SIMETRIS
+                
+                <br><br>• <strong>Pilihan D:</strong> {(2,2), (1,2), (1,3)}
+                <br>  - (1,2) ada, tapi (2,1) tidak ada ❌
+                <br>  - (1,3) ada, tapi (3,1) tidak ada ❌
+                <br>  → TIDAK SIMETRIS`
+            },
+            {
+                question: "Diberikan C = {a,b,c,d}. Relasi pada C yang merupakan relasi transitif adalah ....",
+                options: [
+                    "{(a,a), (c,c), (d,d)}",
+                    "{(a,b), (b,c), (c,d)}",
+                    "{(b,c), (d,c), (c,d)}",
+                    "{(c,c), (d,d), (a,b)}"
+                ],
+                correct: 0,
+                explanation: `<strong>Definisi Relasi Transitif:</strong>
+                <br>Relasi R pada himpunan A disebut transitif jika dan hanya jika:
+                <br>∀a,b,c ∈ A, jika (a,b) ∈ R dan (b,c) ∈ R maka (a,c) ∈ R
+                
+                <br><br><strong>Artinya:</strong> Jika a berelasi dengan b dan b berelasi dengan c, maka a harus berelasi dengan c.
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                
+                <br><br>• <strong>Pilihan A:</strong> {(a,a), (c,c), (d,d)}
+                <br>  Tidak ada rantai (a,b), (b,c) yang perlu dicek
+                <br>  → TRANSITIF ✓ (secara vakum)
+                
+                <br><br>• <strong>Pilihan B:</strong> {(a,b), (b,c), (c,d)}
+                <br>  - (a,b) dan (b,c) ada → harus ada (a,c) ❌
+                <br>  - (b,c) dan (c,d) ada → harus ada (b,d) ❌
+                <br>  → TIDAK TRANSITIF
+                
+                <br><br>• <strong>Pilihan C:</strong> {(b,c), (d,c), (c,d)}
+                <br>  - (b,c) dan (c,d) ada → harus ada (b,d) ❌
+                <br>  → TIDAK TRANSITIF
+                
+                <br><br>• <strong>Pilihan D:</strong> {(c,c), (d,d), (a,b)}
+                <br>  Tidak ada rantai yang melanggar transitif
+                <br>  → TRANSITIF ✓
+                
+                <br><br><strong>Catatan:</strong> Pilihan A adalah jawaban paling jelas karena hanya berisi elemen diagonal.`
+            },
+            {
+                question: "Diberikan A = {3,4,5}. Di antara relasi-relasi di bawah ini yang merupakan relasi ekuivalen pada A adalah ....",
+                options: [
+                    "{(3,3), (3,1), (1,3), (5,5)}",
+                    "{(3,1), (1,4), (3,4), (5,5)}",
+                    "{(3,3), (4,4), (5,5)}",
+                    "{(3,3), (4,4), (5,5)}"
+                ],
+                correct: 2,
+                explanation: `<strong>Definisi Relasi Ekuivalen:</strong>
+                <br>Relasi R disebut ekuivalen jika memenuhi tiga sifat sekaligus:
+                <br>1. <strong>Refleksif:</strong> ∀a ∈ A, (a,a) ∈ R
+                <br>2. <strong>Simetris:</strong> ∀a,b ∈ A, jika (a,b) ∈ R maka (b,a) ∈ R  
+                <br>3. <strong>Transitif:</strong> ∀a,b,c ∈ A, jika (a,b) ∈ R dan (b,c) ∈ R maka (a,c) ∈ R
+                
+                <br><br><strong>Untuk A = {3,4,5}, syarat refleksif:</strong>
+                <br>Harus ada (3,3), (4,4), dan (5,5)
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                
+                <br><br>• <strong>Pilihan A:</strong> {(3,3), (3,1), (1,3), (5,5)}
+                <br>  - Mengandung elemen 1 yang tidak ada di A ❌
+                <br>  - Tidak ada (4,4) → tidak refleksif ❌
+                
+                <br><br>• <strong>Pilihan B:</strong> {(3,1), (1,4), (3,4), (5,5)}
+                <br>  - Mengandung elemen 1 yang tidak ada di A ❌
+                <br>  - Tidak ada (3,3), (4,4) → tidak refleksif ❌
+                
+                <br><br>• <strong>Pilihan C:</strong> {(3,3), (4,4), (5,5)}
+                <br>  - Refleksif: ✓ (ada semua (a,a))
+                <br>  - Simetris: ✓ (semua elemen simetris dengan diri sendiri)
+                <br>  - Transitif: ✓ (tidak ada pelanggaran)
+                <br>  → RELASI EKUIVALEN ✓
+                
+                <br><br>• <strong>Pilihan D:</strong> Sama dengan C
+                
+                <br><br><strong>Kesimpulan:</strong> Relasi identitas {(3,3), (4,4), (5,5)} adalah contoh sederhana relasi ekuivalen.`
+            },
+            {
+                question: "Diberikan R = himpunan semua bilangan real. Relasi-relasi f di bawah ini yang merupakan fungsi pada R adalah ....",
+                options: [
+                    "f(x) = (x-1) / (x² - 5x + 6)",
+                    "f(x,y) = {(x,y)|2x² + y² = 1, x ∈ R, y ∈ R}",
+                    "f(x,y) = {(x,y)|xy = 1}",
+                    "f(x) = x² + 2"
+                ],
+                correct: 3,
+                explanation: `<strong>Definisi Fungsi:</strong>
+                <br>Relasi f: A → B disebut fungsi jika setiap elemen di A dipasangkan dengan tepat satu elemen di B.
+                <br>Syarat: ∀a ∈ A, ∃! b ∈ B sehingga f(a) = b
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                
+                <br><br>• <strong>Pilihan A:</strong> f(x) = (x-1)/(x² - 5x + 6)
+                <br>  Penyebut: x² - 5x + 6 = (x-2)(x-3)
+                <br>  Tidak terdefinisi untuk x = 2 dan x = 3
+                <br>  Domain ≠ R → BUKAN FUNGSI pada R ❌
+                
+                <br><br>• <strong>Pilihan B:</strong> f(x,y) = {(x,y)|2x² + y² = 1}
+                <br>  Ini adalah persamaan elips, bukan fungsi y = f(x)
+                <br>  Untuk satu nilai x, bisa ada dua nilai y
+                <br>  Contoh: x = 0 → y² = 1 → y = ±1
+                <br>  → BUKAN FUNGSI ❌
+                
+                <br><br>• <strong>Pilihan C:</strong> f(x,y) = {(x,y)|xy = 1}
+                <br>  Ini adalah persamaan hiperbola y = 1/x
+                <br>  Tidak terdefinisi untuk x = 0
+                <br>  Domain ≠ R → BUKAN FUNGSI pada R ❌
+                
+                <br><br>• <strong>Pilihan D:</strong> f(x) = x² + 2
+                <br>  - Terdefinisi untuk semua x ∈ R ✓
+                <br>  - Setiap x dipasangkan dengan tepat satu y ✓
+                <br>  - Domain = R ✓
+                <br>  → FUNGSI pada R ✓
+                
+                <br><br><strong>Kesimpulan:</strong> Hanya f(x) = x² + 2 yang memenuhi definisi fungsi pada seluruh R.`
+            },
+            {
+                question: "Diberikan B = himpunan bilangan bulat. Di antara fungsi-fungsi f di bawah ini yang merupakan fungsi dari B ke B adalah ....",
+                options: [
+                    "f(x) = -5x + 6",
+                    "f(x) = x² - 1, ∀x ∈ R",
+                    "f(x) = x² + x, ∀x ∈ B",
+                    "f(x) = -3x² - x, ∀x ∈ B"
+                ],
+                correct: 2,
+                explanation: `<strong>Syarat Fungsi dari B ke B:</strong>
+                <br>1. Domain harus B (bilangan bulat)
+                <br>2. Kodomain harus B (bilangan bulat)  
+                <br>3. Untuk setiap x ∈ B, f(x) ∈ B
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                
+                <br><br>• <strong>Pilihan A:</strong> f(x) = -5x + 6
+                <br>  Domain tidak disebutkan, diasumsikan R
+                <br>  Jika x ∈ B, maka -5x + 6 ∈ B ✓
+                <br>  Tapi domain tidak jelas → kurang tepat
+                
+                <br><br>• <strong>Pilihan B:</strong> f(x) = x² - 1, ∀x ∈ R
+                <br>  Domain = R, bukan B ❌
+                <br>  → BUKAN fungsi dari B ke B
+                
+                <br><br>• <strong>Pilihan C:</strong> f(x) = x² + x, ∀x ∈ B
+                <br>  - Domain = B ✓
+                <br>  - Untuk x ∈ B: x² ∈ B dan x ∈ B → x² + x ∈ B ✓
+                <br>  - Kodomain = B ✓
+                <br>  → FUNGSI dari B ke B ✓
+                
+                <br><br>• <strong>Pilihan D:</strong> f(x) = -3x² - x, ∀x ∈ B
+                <br>  - Domain = B ✓
+                <br>  - Untuk x ∈ B: -3x² - x ∈ B ✓
+                <br>  - Kodomain = B ✓
+                <br>  → Juga benar secara teknis
+                
+                <br><br><strong>Mengapa C lebih tepat:</strong>
+                <br>Pilihan C lebih sederhana dan jelas menunjukkan fungsi dari B ke B. Pilihan D juga benar, tetapi dalam konteks soal, C adalah jawaban yang paling tepat.`
+            },
+            {
+                question: "Diberikan R = himpunan bilangan real. Di antara fungsi-fungsi f di bawah ini yang merupakan fungsi satu-satu dari R ke R adalah ....",
+                options: [
+                    "f(x) = -x²",
+                    "f(x) = x² + 1",
+                    "f(x) = 4x - 2",
+                    "f(x) = x⁴"
+                ],
+                correct: 2,
+                explanation: `<strong>Definisi Fungsi Satu-satu (Injektif):</strong>
+                <br>Fungsi f: A → B disebut satu-satu jika:
+                <br>∀a₁,a₂ ∈ A, jika f(a₁) = f(a₂) maka a₁ = a₂
+                
+                <br><br><strong>Atau ekuivalen:</strong> Jika a₁ ≠ a₂ maka f(a₁) ≠ f(a₂)
+                
+                <br><br><strong>Tes Garis Horizontal:</strong> Fungsi injektif jika setiap garis horizontal memotong grafik maksimal satu kali.
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                
+                <br><br>• <strong>Pilihan A:</strong> f(x) = -x²
+                <br>  f(-1) = -1, f(1) = -1
+                <br>  f(-1) = f(1) tetapi -1 ≠ 1
+                <br>  → TIDAK INJEKTIF ❌
+                
+                <br><br>• <strong>Pilihan B:</strong> f(x) = x² + 1  
+                <br>  f(-1) = 2, f(1) = 2
+                <br>  f(-1) = f(1) tetapi -1 ≠ 1
+                <br>  → TIDAK INJEKTIF ❌
+                
+                <br><br>• <strong>Pilihan C:</strong> f(x) = 4x - 2
+                <br>  Misalkan f(a) = f(b)
+                <br>  4a - 2 = 4b - 2
+                <br>  4a = 4b
+                <br>  a = b ✓
+                <br>  → INJEKTIF ✓
+                
+                <br><br>• <strong>Pilihan D:</strong> f(x) = x⁴
+                <br>  f(-1) = 1, f(1) = 1
+                <br>  f(-1) = f(1) tetapi -1 ≠ 1  
+                <br>  → TIDAK INJEKTIF ❌
+                
+                <br><br><strong>Kesimpulan:</strong> Fungsi linear f(x) = 4x - 2 dengan koefisien x ≠ 0 selalu injektif.`
+            },
+            {
+                question: "Diberikan R = himpunan bilangan real. Di antara fungsi-fungsi f di bawah ini yang merupakan fungsi bijektif dari R ke R adalah ....",
+                options: [
+                    "f(x) = 3x²",
+                    "f(x) = x³ - x",
+                    "f(x) = -4x² + x",
+                    "f(x) = x³"
+                ],
+                correct: 3,
+                explanation: `<strong>Definisi Fungsi Bijektif:</strong>
+                <br>Fungsi f: A → B disebut bijektif jika sekaligus:
+                <br>1. <strong>Injektif (satu-satu):</strong> f(a₁) = f(a₂) ⟹ a₁ = a₂
+                <br>2. <strong>Surjektif (onto):</strong> ∀b ∈ B, ∃a ∈ A sehingga f(a) = b
+                
+                <br><br><strong>Untuk fungsi dari R ke R:</strong>
+                <br>- Injektif: fungsi monoton (selalu naik atau selalu turun)
+                <br>- Surjektif: range = R (semua bilangan real tercapai)
+                
+                <br><br><strong>Analisis setiap pilihan:</strong>
+                
+                <br><br>• <strong>Pilihan A:</strong> f(x) = 3x²
+                <br>  - Tidak injektif: f(-1) = f(1) = 3 ❌
+                <br>  - Range = [0,∞), bukan R → tidak surjektif ❌
+                <br>  → TIDAK BIJEKTIF
+                
+                <br><br>• <strong>Pilihan B:</strong> f(x) = x³ - x
+                <br>  f'(x) = 3x² - 1 = 0 → x = ±1/√3
+                <br>  Ada titik kritis → tidak monoton → tidak injektif ❌
+                <br>  Contoh: f(-√3) = f(√3) = -2√3 ❌
+                <br>  → TIDAK BIJEKTIF
+                
+                <br><br>• <strong>Pilihan C:</strong> f(x) = -4x² + x
+                <br>  Fungsi kuadrat → tidak injektif ❌
+                <br>  → TIDAK BIJEKTIF
+                
+                <br><br>• <strong>Pilihan D:</strong> f(x) = x³
+                <br>  - f'(x) = 3x² ≥ 0, f'(x) = 0 hanya di x = 0
+                <br>  - Monoton naik → injektif ✓
+                <br>  - lim(x→∞) x³ = ∞, lim(x→-∞) x³ = -∞
+                <br>  - Range = R → surjektif ✓
+                <br>  → BIJEKTIF ✓
+                
+                <br><br><strong>Kesimpulan:</strong> f(x) = x³ adalah fungsi bijektif karena monoton naik dan range-nya seluruh R.`
+            }
+        ];
+
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('theory-section').classList.add('hidden');
+            document.getElementById('problems-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('calculator-section').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(section + '-section').classList.remove('hidden');
+            
+            // Generate quiz if quiz section is selected
+            if (section === 'quiz') {
+                generateQuiz();
+            }
+        }
+
+        function generateQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            
+            quizData.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-white/20 rounded-lg p-6';
+                questionDiv.innerHTML = `
+                    <h4 class="text-lg font-bold mb-4">${index + 1}. ${q.question}</h4>
+                    <div class="space-y-2">
+                        ${q.options.map((option, optIndex) => `
+                            <label class="flex items-center space-x-3 cursor-pointer hover:bg-white/10 p-2 rounded">
+                                <input type="radio" name="q${index}" value="${optIndex}" class="text-green-500">
+                                <span>${String.fromCharCode(65 + optIndex)}. ${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="explanation${index}" class="mt-4 p-4 bg-white/10 rounded hidden">
+                        <p class="text-sm"><strong>Penjelasan:</strong></p>
+                        <div class="text-sm mt-2">${q.explanation}</div>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            const total = quizData.length;
+            
+            quizData.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const explanationDiv = document.getElementById(`explanation${index}`);
+                
+                if (selected) {
+                    const answer = parseInt(selected.value);
+                    if (answer === q.correct) {
+                        score++;
+                        selected.parentElement.classList.add('bg-gray-600/50');
+                    } else {
+                        selected.parentElement.classList.add('bg-gray-800/50');
+                    }
+                } else {
+                    // Mark correct answer if no answer selected
+                    const correctOption = document.querySelector(`input[name="q${index}"][value="${q.correct}"]`);
+                    if (correctOption) {
+                        correctOption.parentElement.classList.add('bg-gray-600/50');
+                    }
+                }
+                
+                // Show explanation
+                explanationDiv.classList.remove('hidden');
+            });
+            
+            const percentage = Math.round((score / total) * 100);
+            let grade = '';
+            if (percentage >= 90) grade = 'A (Excellent!)';
+            else if (percentage >= 80) grade = 'B (Good!)';
+            else if (percentage >= 70) grade = 'C (Fair)';
+            else if (percentage >= 60) grade = 'D (Need Improvement)';
+            else grade = 'E (Study More!)';
+            
+            document.getElementById('quiz-result').innerHTML = `
+                <div class="bg-white/20 rounded-lg p-4">
+                    <p>Skor Anda: ${score}/${total} (${percentage}%)</p>
+                    <p>Grade: ${grade}</p>
+                </div>
+            `;
+        }
+
+        function calculateRelation() {
+            const setAInput = document.getElementById('setA').value;
+            const setBInput = document.getElementById('setB').value;
+            const condition = document.getElementById('relationCondition').value;
+            
+            if (!setAInput || !setBInput) {
+                document.getElementById('relationResult').innerHTML = '<p class="text-gray-800">Mohon masukkan kedua himpunan!</p>';
+                return;
+            }
+            
+            const setA = setAInput.split(',').map(x => parseInt(x.trim())).filter(x => !isNaN(x));
+            const setB = setBInput.split(',').map(x => parseInt(x.trim())).filter(x => !isNaN(x));
+            
+            let relation = [];
+            let conditionText = '';
+            
+            for (let a of setA) {
+                for (let b of setB) {
+                    let satisfies = false;
+                    switch (condition) {
+                        case 'less':
+                            satisfies = a < b;
+                            conditionText = 'x < y';
+                            break;
+                        case 'greater':
+                            satisfies = a > b;
+                            conditionText = 'x > y';
+                            break;
+                        case 'equal':
+                            satisfies = a === b;
+                            conditionText = 'x = y';
+                            break;
+                        case 'lessEqual':
+                            satisfies = a <= b;
+                            conditionText = 'x ≤ y';
+                            break;
+                        case 'greaterEqual':
+                            satisfies = a >= b;
+                            conditionText = 'x ≥ y';
+                            break;
+                        case 'divides':
+                            satisfies = b % a === 0;
+                            conditionText = 'x | y';
+                            break;
+                    }
+                    if (satisfies) {
+                        relation.push([a, b]);
+                    }
+                }
+            }
+            
+            const domain = [...new Set(relation.map(pair => pair[0]))];
+            const range = [...new Set(relation.map(pair => pair[1]))];
+            const inverse = relation.map(pair => [pair[1], pair[0]]);
+            const inverseDomain = [...new Set(inverse.map(pair => pair[0]))];
+            const inverseRange = [...new Set(inverse.map(pair => pair[1]))];
+            
+            const result = `
+                <div class="space-y-3">
+                    <p><strong>Kondisi:</strong> ${conditionText}</p>
+                    <p><strong>A =</strong> {${setA.join(', ')}}</p>
+                    <p><strong>B =</strong> {${setB.join(', ')}}</p>
+                    <p><strong>R =</strong> {${relation.map(pair => `(${pair[0]},${pair[1]})`).join(', ')}}</p>
+                    <p><strong>Domain R =</strong> {${domain.join(', ')}}</p>
+                    <p><strong>Range R =</strong> {${range.join(', ')}}</p>
+                    <p><strong>R⁻¹ =</strong> {${inverse.map(pair => `(${pair[0]},${pair[1]})`).join(', ')}}</p>
+                    <p><strong>Domain R⁻¹ =</strong> {${inverseDomain.join(', ')}}</p>
+                    <p><strong>Range R⁻¹ =</strong> {${inverseRange.join(', ')}}</p>
+                </div>
+            `;
+            
+            document.getElementById('relationResult').innerHTML = result;
+        }
+
+        function analyzeRelation() {
+            const relationInput = document.getElementById('manualRelation').value;
+            const setInput = document.getElementById('analysisSet').value;
+            
+            if (!relationInput || !setInput) {
+                document.getElementById('analysisResult').innerHTML = '<p class="text-gray-800">Mohon masukkan relasi dan himpunan!</p>';
+                return;
+            }
+            
+            // Parse relation
+            const relationPairs = relationInput.match(/\(\s*\d+\s*,\s*\d+\s*\)/g);
+            if (!relationPairs) {
+                document.getElementById('analysisResult').innerHTML = '<p class="text-gray-800">Format relasi tidak valid!</p>';
+                return;
+            }
+            
+            const relation = relationPairs.map(pair => {
+                const numbers = pair.match(/\d+/g);
+                return [parseInt(numbers[0]), parseInt(numbers[1])];
+            });
+            
+            const set = setInput.split(',').map(x => parseInt(x.trim())).filter(x => !isNaN(x));
+            
+            // Check reflexive
+            let isReflexive = true;
+            for (let a of set) {
+                if (!relation.some(pair => pair[0] === a && pair[1] === a)) {
+                    isReflexive = false;
+                    break;
+                }
+            }
+            
+            // Check symmetric
+            let isSymmetric = true;
+            for (let pair of relation) {
+                if (!relation.some(p => p[0] === pair[1] && p[1] === pair[0])) {
+                    isSymmetric = false;
+                    break;
+                }
+            }
+            
+            // Check transitive
+            let isTransitive = true;
+            for (let pair1 of relation) {
+                for (let pair2 of relation) {
+                    if (pair1[1] === pair2[0]) {
+                        if (!relation.some(p => p[0] === pair1[0] && p[1] === pair2[1])) {
+                            isTransitive = false;
+                            break;
+                        }
+                    }
+                }
+                if (!isTransitive) break;
+            }
+            
+            const isEquivalence = isReflexive && isSymmetric && isTransitive;
+            
+            const result = `
+                <div class="space-y-3">
+                    <h4 class="font-bold">Analisis Sifat Relasi:</h4>
+                    <p><strong>Relasi:</strong> {${relation.map(pair => `(${pair[0]},${pair[1]})`).join(', ')}}</p>
+                    <p><strong>Himpunan:</strong> {${set.join(', ')}}</p>
+                    <div class="mt-4 space-y-2">
+                        <p><strong>Refleksif:</strong> ${isReflexive ? '✅ Ya' : '❌ Tidak'}</p>
+                        <p><strong>Simetris:</strong> ${isSymmetric ? '✅ Ya' : '❌ Tidak'}</p>
+                        <p><strong>Transitif:</strong> ${isTransitive ? '✅ Ya' : '❌ Tidak'}</p>
+                        <p class="mt-3 font-bold"><strong>Relasi Ekuivalen:</strong> ${isEquivalence ? '✅ Ya' : '❌ Tidak'}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('analysisResult').innerHTML = result;
+        }
+
+        // Show theory section by default
+        showSection('theory');
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e5aa58802c4b6d',t:'MTc1Nzc0NTc1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
